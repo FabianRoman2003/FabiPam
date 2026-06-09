@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FabiPam 🧡 — ¿Qué comemos hoy?</title>
+<meta name="description" content="La app de Fabián y Pamela para decidir qué comer: sus restaurantes y platos favoritos de Cochabamba, con una ruleta que elige por ustedes." />
+<meta name="theme-color" content="#FF8C42" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --o1:#FFB570; --o2:#FF8C42; --o3:#F06A1E;
+    --cream:#FFF6EC; --peach:#FFE2C9; --melon:#FFD6A5;
+    --card:#FFFFFF; --text:#4A3424; --dim:#A98B72; --border:#F6E3D0;
+    --fabi:#3E6FF0; --pame:#F0588E; --ok:#3FA34D;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Nunito',-apple-system,Segoe UI,Roboto,sans-serif;background:var(--cream);color:var(--text);line-height:1.55;overflow-x:hidden}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+  a{color:inherit;text-decoration:none}
+
+  /* ===== HERO ===== */
+  header{position:relative;text-align:center;padding:72px 0 90px;overflow:hidden;
+    background:radial-gradient(130% 120% at 50% -10%, var(--melon) 0%, var(--o1) 38%, var(--o2) 70%, var(--o3) 100%);}
+  /* blobs decorativos difuminados */
+  .blob{position:absolute;border-radius:50%;filter:blur(8px);opacity:.5;pointer-events:none}
+  .blob.b1{width:240px;height:240px;background:#FFE9D2;top:-60px;left:-50px;animation:float 7s ease-in-out infinite}
+  .blob.b2{width:180px;height:180px;background:#FFD0A0;bottom:-40px;right:-30px;animation:float 9s ease-in-out infinite reverse}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}
+
+  .logo{font-size:64px;display:inline-block;animation:pop 3s ease-in-out infinite}
+  @keyframes pop{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.12) rotate(3deg)}}
+  .chip{display:inline-block;font-size:12px;letter-spacing:3px;font-weight:900;color:var(--o3);
+    background:#fff;padding:7px 18px;border-radius:999px;margin-bottom:18px;box-shadow:0 6px 18px #f06a1e33}
+  h1{font-size:clamp(40px,8vw,76px);font-weight:900;color:#fff;letter-spacing:-2px;text-shadow:0 4px 20px #c9551533;margin-top:6px}
+  .tag{color:#fff;font-size:clamp(16px,2.6vw,22px);font-weight:700;margin:14px auto 34px;max-width:560px;opacity:.96}
+
+  .btn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--o3);font-weight:900;font-size:19px;
+    padding:18px 40px;border-radius:18px;box-shadow:0 14px 34px #c9551544;transition:transform .15s, box-shadow .15s}
+  .btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 20px 44px #c9551566}
+  .btn.ghost{background:#ffffff22;color:#fff;border:1.5px solid #ffffff66;box-shadow:none;margin-left:8px}
+  .sub{color:#fff;font-size:13px;font-weight:700;margin-top:16px;opacity:.9}
+
+  /* tarjeta "ola" que separa el hero */
+  .wave{height:46px;background:var(--cream);border-radius:50% 50% 0 0 / 100% 100% 0 0;margin-top:-46px;position:relative;z-index:2}
+
+  /* ===== SECCIONES ===== */
+  section{padding:66px 0}
+  h2{font-size:clamp(28px,5vw,42px);font-weight:900;text-align:center;letter-spacing:-1px}
+  .lead{text-align:center;color:var(--dim);max-width:560px;margin:10px auto 46px;font-weight:700}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .feat{background:var(--card);border:1.5px solid var(--border);border-radius:24px;padding:30px 26px;
+    box-shadow:0 10px 28px #e8915a22;transition:transform .15s}
+  .feat:hover{transform:translateY(-6px)}
+  .feat .ico{font-size:42px;margin-bottom:14px;display:inline-block}
+  .feat h3{font-size:21px;font-weight:900;margin-bottom:7px}
+  .feat p{color:var(--dim);font-size:15px;font-weight:600}
+  .pill{display:inline-block;font-size:11px;font-weight:900;letter-spacing:1px;padding:4px 11px;border-radius:999px;margin-top:14px}
+  .pf{background:#3e6ff01a;color:var(--fabi)} .pp{background:#f0588e1a;color:var(--pame)}
+
+  /* ===== PASOS ===== */
+  .steps{background:linear-gradient(180deg,#fff 0%,var(--peach) 100%)}
+  .stepgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:34px}
+  .step{background:#fff;padding:26px;border-radius:20px;box-shadow:0 8px 22px #e8915a22}
+  .step .n{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--o1),var(--o3));
+    color:#fff;font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;box-shadow:0 6px 16px #f06a1e55}
+  .step h3{font-size:18px;font-weight:900;margin-bottom:6px}
+  .step p{color:var(--dim);font-size:14px;font-weight:600}
+  .note{background:#fff;border:1.5px dashed var(--o1);border-radius:16px;padding:16px 18px;color:var(--o3);font-weight:700;font-size:14px;margin-top:30px;text-align:center}
+
+  footer{text-align:center;padding:46px 0;color:var(--dim);font-size:14px;font-weight:700}
+  footer a{color:var(--o3);font-weight:900}
+  .heart{color:var(--pame)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="wrap">
+    <span class="logo">🍽️</span>
+    <div style="margin-top:14px"><span class="chip">🧡 FABI &amp; PAME</span></div>
+    <h1>FabiPam</h1>
+    <p class="tag">¿No saben qué comer? Dejen que la ruleta elija entre <b>sus</b> restaurantes y platos favoritos de Cochabamba.</p>
+    <a class="btn" id="download" href="#">⬇️ Descargar APK</a>
+    <a class="btn ghost" href="#como">Cómo instalar</a>
+    <p class="sub" id="versionLine">Última versión · gratis · solo Android</p>
+  </div>
+</header>
+<div class="wave"></div>
+
+<section>
+  <div class="wrap">
+    <h2>Todo en una app 🧡</h2>
+    <p class="lead">Su catálogo personal de antojos, siempre a la mano y compartido entre los dos.</p>
+    <div class="grid">
+      <div class="feat">
+        <div class="ico">🎲</div>
+        <h3>Ruleta del antojo</h3>
+        <p>Un botón gigante que sortea uno de sus favoritos. Con filtros por presupuesto y por a quién le gusta.</p>
+      </div>
+      <div class="feat">
+        <div class="ico">❤️</div>
+        <h3>Favoritos</h3>
+        <p>Sus restaurantes con foto, precio y los platos exactos que aman. <span class="pill pf">💙 Fabi</span> <span class="pill pp">💗 Pame</span></p>
+      </div>
+      <div class="feat">
+        <div class="ico">🗺️</div>
+        <h3>Explorar Cochabamba</h3>
+        <p>Todos los restaurantes de la ciudad (vía OpenStreetMap). Agréguenlos a favoritos con un toque.</p>
+      </div>
+      <div class="feat">
+        <div class="ico">⭐</div>
+        <h3>Wishlist</h3>
+        <p>La lista de lugares que aún quieren probar, para no olvidar ninguno.</p>
+      </div>
+      <div class="feat">
+        <div class="ico">📖</div>
+        <h3>Historial</h3>
+        <p>Un diario de dónde ya comieron juntos. Sus recuerdos con sabor.</p>
+      </div>
+      <div class="feat">
+        <div class="ico">💸</div>
+        <h3>100% gratis</h3>
+        <p>Sin tarjetas, sin pagos, sin anuncios. Hecha solo para ustedes dos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="steps" id="como">
+  <div class="wrap">
+    <h2>Instalar en 3 pasos</h2>
+    <p class="lead">El APK se instala directo, fuera de la Play Store.</p>
+    <div class="stepgrid">
+      <div class="step"><div class="n">1</div><h3>Descarga el APK</h3><p>Toca el botón naranja de arriba desde tu celular Android.</p></div>
+      <div class="step"><div class="n">2</div><h3>Permite la instalación</h3><p>Android pedirá habilitar “instalar apps de orígenes desconocidos”. Acepta.</p></div>
+      <div class="step"><div class="n">3</div><h3>¡A comer!</h3><p>Abre FabiPam y dejen que la ruleta decida la próxima cita. 🧡</p></div>
+    </div>
+    <div class="note">⚠️ App privada de Fabi &amp; Pame · sin login · sus datos viven solo en su base, no se publican.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    FabiPam · Hecho con <span class="heart">♥</span> en Cochabamba 🇧🇴 · <a id="ghlink" href="#">Ver en GitHub</a>
+  </div>
+</footer>
+
+<script>
+  // 👇 Cuando crees el repo en GitHub, deja aquí "tu-usuario/FabiPam"
+  const REPO = "FabianRoman2003/FabiPam";
+  document.getElementById("download").href = `https://github.com/${REPO}/releases/latest/download/FabiPam.apk`;
+  document.getElementById("ghlink").href = `https://github.com/${REPO}`;
+</script>
+
+</body>
+</html>

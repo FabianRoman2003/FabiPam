@@ -1,0 +1,6 @@
+# Config para Netlify: publica la carpeta landing/ (HTML estático, sin build).
+# La URL del sitio (ej. https://fabipam.netlify.app) queda FIJA y el botón de
+# descarga siempre apunta al último APK de GitHub Releases.
+[build]
+  publish = "landing"
+  command = ""
