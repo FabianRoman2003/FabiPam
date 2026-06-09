@@ -81,7 +81,11 @@ export async function listarRestaurantesCochabamba(): Promise<LugarOSM[]> {
 
   const res = await fetch(OVERPASS, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded',
+      'User-Agent': OSM_USER_AGENT, // sin esto Overpass devuelve 406/504
+      Accept: 'application/json',
+    },
     body: `data=${encodeURIComponent(query)}`,
   });
   if (!res.ok) throw new Error(`Overpass ${res.status}`);

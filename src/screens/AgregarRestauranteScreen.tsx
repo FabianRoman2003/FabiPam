@@ -14,6 +14,7 @@ import {
   View,
 } from 'react-native';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Aviso, Boton, Card, Input, Tag } from '../components/ui';
 import { SUPABASE_LISTO } from '../config/env';
 import { elegirFotoGaleria, tomarFotoCamara } from '../services/fotos';
@@ -38,6 +39,7 @@ export default function AgregarRestauranteScreen() {
   const navigation = useNavigation();
   const route = useRoute<RouteProp<RootStackParamList, 'AgregarRestaurante'>>();
   const prefill = route.params?.prefill;
+  const insets = useSafeAreaInsets();
 
   const [nombre, setNombre] = useState('');
   const [tipoComida, setTipoComida] = useState('');
@@ -140,7 +142,7 @@ export default function AgregarRestauranteScreen() {
   return (
     <ScrollView
       style={{ backgroundColor: colors.bg }}
-      contentContainerStyle={{ padding: spacing.lg, paddingBottom: 60 }}
+      contentContainerStyle={{ padding: spacing.lg, paddingBottom: 60 + insets.bottom }}
       keyboardShouldPersistTaps="handled">
       {/* Buscador OSM */}
       <Card style={{ marginBottom: spacing.lg }}>

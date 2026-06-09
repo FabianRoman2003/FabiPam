@@ -18,6 +18,7 @@ import {
   useRoute,
   type RouteProp,
 } from '@react-navigation/native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   Boton,
   Cargando,
@@ -42,6 +43,7 @@ export default function RestauranteDetailScreen() {
   const navigation = useNavigation();
   const route = useRoute<RouteProp<RootStackParamList, 'RestauranteDetail'>>();
   const { id } = route.params;
+  const insets = useSafeAreaInsets();
 
   const [rest, setRest] = useState<Restaurante | null>(null);
   const [platos, setPlatos] = useState<Plato[]>([]);
@@ -189,7 +191,7 @@ export default function RestauranteDetailScreen() {
     );
 
   return (
-    <ScrollView style={{ backgroundColor: colors.bg }} contentContainerStyle={{ paddingBottom: 40 }}>
+    <ScrollView style={{ backgroundColor: colors.bg }} contentContainerStyle={{ paddingBottom: 40 + insets.bottom }}>
       {/* Cabecera con foto */}
       <View style={styles.hero}>
         {rest.foto_url ? (
@@ -276,7 +278,7 @@ export default function RestauranteDetailScreen() {
       <Modal visible={modal} animationType="slide" transparent onRequestClose={() => setModal(false)}>
         <View style={styles.modalFondo}>
           <View style={styles.modalCard}>
-            <ScrollView keyboardShouldPersistTaps="handled">
+            <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: insets.bottom + spacing.md }}>
               <Text style={styles.seccion}>Nuevo plato favorito</Text>
               <Input etiqueta="Nombre *" value={pNombre} onChangeText={setPNombre} placeholder="Ej: Silpancho" />
               <Input etiqueta="Precio (Bs)" value={pPrecio} onChangeText={setPPrecio} placeholder="25" keyboardType="numeric" />
