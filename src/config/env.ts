@@ -11,8 +11,9 @@
 //   4. Copia "Project URL"  y  "anon public" key  y pégalos aquí abajo.
 // ============================================================
 
-export const SUPABASE_URL = 'https://REEMPLAZAR.supabase.co';
-export const SUPABASE_ANON_KEY = 'REEMPLAZAR_ANON_KEY';
+export const SUPABASE_URL = 'https://ocgalmovnpagtdjjxwmo.supabase.co';
+export const SUPABASE_ANON_KEY =
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9jZ2FsbW92bnBhZ3Rkamp4d21vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA5NjgxMjAsImV4cCI6MjA5NjU0NDEyMH0.bEPMg4WT53d-Xt1rEfCG0qtwsLzYNfpIAOL_YAGPAK4';
 
 // Identificador para OpenStreetMap (es de cortesía, no es una llave; déjalo así).
 export const OSM_USER_AGENT = 'FabiPam/2.0 (app personal Fabian y Pamela)';
